@@ -25,8 +25,14 @@ export interface Event {
   description: string; body: Paragraph[]; source?: Source;
   date?: string; reportLabel?: string; relatedPostSlug?: string;
   relatedPostLabel?: string; participationNote?: string;
-  flyer?: MediaAsset; announcementUrl?: string;
+  flyer?: MediaAsset; heroImage?: MediaAsset; announcementUrl?: string;
   externalLink?: { label: string; url: string };
+  gallery?: MediaAsset[]; galleryTitle?: string;
+  videos?: { src: string; poster: string; caption: string }[];
+  videosTitle?: string;
+  socialLinks?: { label: string; url: string }[];
+  highlights?: { label: string; text: string }[];
+  partner?: { name: string; role: string; logo?: MediaAsset };
   recurrence?: { frequency: "monthly"; weekday: 4; occurrence: 3; time: "19:00"; timeZone: "Europe/Berlin" };
 }
 export const site = {
@@ -138,7 +144,98 @@ export const cannaCupFlyer: MediaAsset = {
   credit: "Haze & Chill Café × Living Soil Crew · Flyer vom Auftraggeber bereitgestellt",
   width: 1024, height: 1536, fit: "cover", displayRatio: "2 / 3",
 };
+export const christmasCupFlyer: MediaAsset = {
+  src: "/images/events/canna-cup-christmas-4-dezember-2026.webp",
+  alt: "Veranstaltungsflyer: Haze & Chill Café × Living Soil Crew präsentieren Kasseler Canna-Cup – Christmas Edition am Freitag, 04.12.2026 um 19:00 Uhr, Kölnische Straße 12–14, 34117 Kassel.",
+  caption: "Offizieller Veranstaltungsflyer · Kasseler Canna-Cup Christmas Edition am 4. Dezember 2026",
+  credit: "Haze & Chill Café × Living Soil Crew · Flyer für diese Website bereitgestellt",
+  width: 682, height: 1024, fit: "cover", displayRatio: "2 / 3",
+};
+export const christmasEventPhotos: MediaAsset[] = [
+  {
+    src: "/images/events/christmas-2026-12-04/community-applaus.webp",
+    alt: "Festlich geschmückte Lounge im Haze & Chill Café mit Banner der Living Soil Crew, klatschenden Gästen und Handschlag bei der Übergabe",
+    caption: "Applaus und Glückwünsche beim Kasseler Canna-Cup (Christmas Edition) mit der Living Soil Crew.",
+    credit: "Veranstaltungsfotos vom 4. Dezember 2026 · bereitgestellt für diesen Rückblick",
+    width: 1200, height: 1600, fit: "cover",
+  },
+  {
+    src: "/images/events/christmas-2026-12-04/lounge-banner.webp",
+    alt: "Blick durch die weihnachtlich dekorierte Lounge im Haze & Chill Café auf das Banner der Living Soil Crew und besetzte Tische",
+    caption: "Weihnachtliche Deko, volles Haus und das Banner der Living Soil Crew.",
+    credit: "Veranstaltungsfotos vom 4. Dezember 2026 · bereitgestellt für diesen Rückblick",
+    width: 1200, height: 1600, fit: "cover",
+  },
+  {
+    src: "/images/events/christmas-2026-12-04/haze-chill-runde.webp",
+    alt: "Gäste in gemütlicher Runde auf den Haze & Chill Café Hockern vor dem farbenfrohen Wandgemälde",
+    caption: "Entspannte Gespräche in den Sitzgruppen des Haze & Chill Café.",
+    credit: "Veranstaltungsfotos vom 4. Dezember 2026 · bereitgestellt für diesen Rückblick",
+    width: 1200, height: 1600, fit: "cover",
+  },
+  {
+    src: "/images/events/christmas-2026-12-04/glueckwunsch.webp",
+    alt: "Persönlicher Handschlag und Übergabe einer Geschenktüte vor der bemalten Wand im Haze & Chill Café",
+    caption: "Persönliche Übergabe und gute Stimmung vor Ort.",
+    credit: "Veranstaltungsfotos vom 4. Dezember 2026 · bereitgestellt für diesen Rückblick",
+    width: 1200, height: 1600, fit: "cover",
+  },
+  {
+    src: "/images/events/christmas-2026-12-04/geschenktuete.webp",
+    alt: "Übergabe einer roten Weihnachtsgeschenktüte in der gut besuchten Lounge mit Living Soil Crew Banner im Hintergrund",
+    caption: "Weihnachtsgeschenke und kleine Überraschungen für die Community.",
+    credit: "Veranstaltungsfotos vom 4. Dezember 2026 · bereitgestellt für diesen Rückblick",
+    width: 1200, height: 1600, fit: "cover",
+  },
+  {
+    src: "/images/events/christmas-2026-12-04/weihnachtsgeschenk.webp",
+    alt: "Strahlender Gast hält ein in Merry-Christmas-Papier verpacktes Geschenk hoch, während neben ihm geklatscht wird",
+    caption: "Strahlende Gesichter bei der weihnachtlichen Bescherung.",
+    credit: "Veranstaltungsfotos vom 4. Dezember 2026 · bereitgestellt für diesen Rückblick",
+    width: 1200, height: 1600, fit: "cover",
+  },
+];
+export const christmasEventVideos = [
+  {
+    src: "/videos/events/christmas-2026-12-04-lounge.mp4",
+    poster: "/images/events/christmas-2026-12-04/video-christmas-2026-12-04-lounge.webp",
+    caption: "Atmosphäre in der festlich geschmückten Lounge · ohne Ton",
+  },
+  {
+    src: "/videos/events/christmas-2026-12-04-presse.mp4",
+    poster: "/images/events/christmas-2026-12-04/video-christmas-2026-12-04-presse.webp",
+    caption: "Die hydraulische Rosin-Presse im Einsatz · ohne Ton",
+  },
+  {
+    src: "/videos/events/christmas-2026-12-04-ergebnis.mp4",
+    poster: "/images/events/christmas-2026-12-04/video-christmas-2026-12-04-ergebnis.webp",
+    caption: "Blick zwischen die Heizplatten beim Öffnen der Presse · ohne Ton",
+  },
+];
 export const posts: Post[] = [
+  {
+    id: "post-christmas-living-soil-2026", slug: "christmas-event-living-soil-crew-4-dezember-2026",
+    title: "Rückblick: Kasseler Canna-Cup – Christmas Edition",
+    date: "2026-12-07", eventDate: "2026-12-04", category: "Aktionen",
+    status: "reported", visual: "event", readingMinutes: 2,
+    relatedEventSlug: "christmas-event-living-soil-crew-4-dezember-2026",
+    image: christmasEventPhotos[0],
+    gallery: christmasEventPhotos.slice(1),
+    galleryTitle: "Fotos vom Christmas Event",
+    videos: christmasEventVideos,
+    socialLinks: [
+      { label: "@dhv_kassel", url: site.instagramUrl },
+      { label: "@haze_and_chill_cafe", url: "https://www.instagram.com/haze_and_chill_cafe/" },
+      { label: "@deutscher.hanfverband", url: "https://www.instagram.com/deutscher.hanfverband/" },
+    ],
+    reportLabel: "Lokaler Rückblick auf den Kasseler Canna-Cup (Christmas Edition) vom 4. Dezember 2026 ab 19 Uhr (Haze & Chill Café × Living Soil Crew). Dies ist keine offizielle Veröffentlichung des Bundesverbands.",
+    teaser: "Weihnachtliche Deko, volles Haus ab 19 Uhr im Haze & Chill Café, Live-Rosin-Presse und Bescherung: unsere Fotos und Videos vom Kasseler Canna-Cup – Christmas Edition mit der Living Soil Crew.",
+    body: [
+      { heading: "Kasseler Canna-Cup in der Christmas Edition", text: "Am Freitag, 4. Dezember 2026, ab 19:00 Uhr präsentierten das Haze & Chill Café und die Living Soil Crew den Kasseler Canna-Cup als Christmas Edition in der Kölnischen Straße 12–14. Mit Weihnachtsgirlanden, bunter Beleuchtung und dem großen Banner der Living Soil Crew kam die Kasseler Community zum gemeinsamen Jahresausklang zusammen." },
+      { heading: "Rosin-Presse live im Einsatz", text: "Ein besonderer Hingucker des Abends war die hydraulische Rosin-Presse vor Ort. Unsere kurzen Videoeindrücke zeigen die Presse direkt im Einsatz – vom Druckaufbau am Manometer bis zum Öffnen der Heizplatten." },
+      { heading: "Geschenke, Applaus und starke Gemeinschaft", text: "Neben guten Gesprächen an den Tischen sorgten weihnachtlich verpackte Präsente und Geschenktüten für jede Menge Freude und Applaus in der voll besetzten Lounge. Danke an die Living Soil Crew, das Haze & Chill Team und alle Gäste, die diesen Abend besonders gemacht haben." },
+    ],
+  },
   {
     id: "post-terpwrap-giveaway", slug: "haze-chill-terpwrap-giveaway",
     title: "Haze & Chill × TerpWrap: Giveaway für Kassel",
@@ -285,9 +382,66 @@ export const posts: Post[] = [
 ];
 export const events: Event[] = [
   {
+    id: "event-christmas-living-soil-2026", slug: "christmas-event-living-soil-crew-4-dezember-2026",
+    title: "Kasseler Canna-Cup: Christmas Edition mit der Living Soil Crew", type: "Canna-Cup · Christmas Edition",
+    status: "reported", phase: "past",
+    date: "2026-12-04", startsAt: "2026-12-04T19:00:00+01:00", endsAt: null,
+    dateLabel: "Freitag, 4. Dezember 2026", timeLabel: "Ab 19:00 Uhr",
+    location: monthlyMeeting.location,
+    flyer: christmasCupFlyer,
+    heroImage: christmasEventPhotos[0],
+    gallery: christmasEventPhotos,
+    galleryTitle: "Eindrücke vom Christmas Event",
+    videos: christmasEventVideos,
+    videosTitle: "Der Abend in Bewegung",
+    socialLinks: [
+      { label: "@dhv_kassel", url: site.instagramUrl },
+      { label: "@haze_and_chill_cafe", url: "https://www.instagram.com/haze_and_chill_cafe/" },
+      { label: "@deutscher.hanfverband", url: "https://www.instagram.com/deutscher.hanfverband/" },
+    ],
+    partner: {
+      name: "Living Soil Crew",
+      role: "Präsentiert mit Haze & Chill Café",
+      logo: crewMedia[0],
+    },
+    highlights: [
+      {
+        label: "Festliche Lounge",
+        text: "Weihnachtsgirlanden, farbiges Licht, volles Haus ab 19 Uhr und das Living Soil Crew Banner im Haze & Chill Café.",
+      },
+      {
+        label: "Live-Rosin-Presse",
+        text: "Hydraulische Presse im Einsatz vor Ort – dokumentiert vom Druckaufbau bis zum Öffnen der Platten.",
+      },
+      {
+        label: "Weihnachtliche Bescherung",
+        text: "Geschenktüten, weihnachtlich verpackte Präsente, Handschläge und Applaus mitten in der Community.",
+      },
+    ],
+    relatedPostSlug: "christmas-event-living-soil-crew-4-dezember-2026",
+    relatedPostLabel: "Zum News-Rückblick",
+    reportLabel: "Datum (04.12.2026), Beginn (19:00 Uhr), Ort und Beteiligte (Haze & Chill Café × Living Soil Crew) laut bereitgestelltem Veranstaltungsflyer; Fotos und Videos vom Abend aus dem bereitgestellten Medienordner. Keine offizielle Veranstaltung des DHV-Bundesverbands.",
+    participationNote: "Vergangener Community-Abend am 4. Dezember 2026 ab 19:00 Uhr im Haze & Chill Café (Flyer-Hinweis: „Anmeldung nicht erforderlich, aber erwünscht“). Fotos und Videos sind direkt auf dieser Seite dokumentiert.",
+    description: "Haze & Chill Café × Living Soil Crew präsentierten den Kasseler Canna-Cup als Christmas Edition am 4. Dezember 2026 ab 19 Uhr: weihnachtliche Atmosphäre, Live-Rosin-Presse, Geschenke und starke Stimmung.",
+    body: [
+      {
+        heading: "Kasseler Canna-Cup in der Christmas Edition",
+        text: "Am Freitag, 4. Dezember 2026, ab 19:00 Uhr stand das Haze & Chill Café in der Kölnischen Straße 12–14 ganz im Zeichen des Kasseler Canna-Cups als Christmas Edition mit der Living Soil Crew. Weihnachtsgirlanden unter der Decke, warmes und farbiges Licht und das große Living-Soil-Crew-Banner gaben der voll besetzten Lounge den passenden Rahmen für den gemeinsamen Jahresausklang.",
+      },
+      {
+        heading: "Live-Einblick an der Rosin-Presse",
+        text: "Ein technisches Highlight des Abends war die hydraulische Rosin-Presse im Live-Einsatz. In den kurzen Videoaufnahmen ist zu sehen, wie die Presse arbeitet – vom Blick auf Manometer und Temperaturanzeige bis zum Moment, in dem sich die Heizplatten öffnen.",
+      },
+      {
+        heading: "Geschenke, Glückwünsche und Applaus",
+        text: "Neben dem entspannten Austausch in den Sitzrunden sorgten persönliche Übergaben von Geschenktüten und weihnachtlich verpackten Präsenten für echte Bescherungsstimmung und Applaus im Raum. Ein herzliches Dankeschön an die Living Soil Crew, das Haze & Chill Team und alle Gäste, die diesen Abend mit Leben gefüllt haben.",
+      },
+    ],
+  },
+  {
     id: "event-dhv-november", slug: "zweites-dhv-treffen-19-november-2026",
     title: "Kassel braucht dich: zweites offenes DHV-Treffen", type: "Offenes Ortsgruppentreffen",
-    status: "announced", phase: "upcoming",
+    status: "reported", phase: "past",
     date: "2026-11-19", startsAt: "2026-11-19T19:00:00+01:00", endsAt: null,
     dateLabel: "Donnerstag, 19. November 2026", timeLabel: monthlyMeeting.timeLabel,
     location: monthlyMeeting.location,
@@ -299,12 +453,12 @@ export const events: Event[] = [
       caption: "Flyer zum zweiten offenen DHV-Treffen", credit: "Für diese Website bereitgestellt",
       width: 1024, height: 1024, fit: "contain",
     },
-    reportLabel: "Datum, Uhrzeit, freier Eintritt und Themen laut bereitgestelltem Veranstaltungsflyer und Instagram-Ankündigung.",
-    participationNote: "Eintritt frei – alle willkommen! Kein Vorwissen nötig, offener Austausch mit Gleichgesinnten.",
-    description: "Für alle, die etwas verändern wollen: News aus Berlin, die nächsten Schritte für Kassel, offener Austausch & Community. Eintritt frei – kein Vorwissen nötig.",
+    reportLabel: "Datum, Uhrzeit, freier Eintritt und Themen laut bereitgestelltem Veranstaltungsflyer und Instagram-Ankündigung vom November 2026.",
+    participationNote: "Vergangener Termin (19. November 2026). Die Ortsgruppe trifft sich weiterhin jeden dritten Donnerstag im Monat ab 19:00 Uhr im Haze & Chill Café.",
+    description: "Das zweite offene Treffen der DHV-Ortsgruppe Kassel war für Donnerstag, 19. November 2026, ab 19:00 Uhr im Haze & Chill Café angekündigt: News aus Berlin, nächste Schritte für Kassel und offener Austausch.",
     body: [
-      { heading: "Was ansteht", text: "Am Donnerstag, 19. November 2026, trifft sich die DHV-Ortsgruppe Kassel ab 19:00 Uhr im Haze & Chill Café zum nächsten offenen Treffen. Auf dem Programm stehen News aus Berlin, die nächsten Schritte für Kassel sowie offener Austausch & Community." },
-      { heading: "Teilnahme & Eintritt", text: "Eintritt frei – alle willkommen! Es ist kein Vorwissen nötig. Im Mittelpunkt steht der offene Austausch mit Gleichgesinnten: aufklären, vernetzen, verändern." },
+      { heading: "Das Treffen im November", text: "Am Donnerstag, 19. November 2026, war das zweite offene Treffen der DHV-Ortsgruppe Kassel ab 19:00 Uhr im Haze & Chill Café angekündigt. Auf dem Programm standen News aus Berlin, die nächsten Schritte für Kassel sowie offener Austausch & Community." },
+      { heading: "Monatlich dabei bleiben", text: "Die offenen Treffen finden regulär jeden dritten Donnerstag im Monat ab 19:00 Uhr im Haze & Chill Café statt – Eintritt frei, ohne Vorwissen und offen für alle Interessierten." },
     ],
   },
   {

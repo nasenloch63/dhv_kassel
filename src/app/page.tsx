@@ -26,22 +26,16 @@ const infoPortals = [
 export default function Home() {
   const featured = getPosts().filter(post => post.status !== "demo").slice(0, 3);
   const localEvents = events.filter(event => event.status !== "demo");
-  const nextMeeting = events.find(
-    event => event.id === "event-dhv-november" && event.phase === "upcoming",
-  );
+  const featuredEvent = events.find(event => event.id === "event-christmas-living-soil-2026");
 
   const heroSlides: HeroSlide[] = [
     {
       id: "kassel-ortsgruppe",
       subtitle: "DEUTSCHER HANFVERBAND · KASSEL",
       title: "DHV-Ortsgruppe Kassel",
-      description: `${monthlyMeeting.schedule}, ab 19 Uhr im ${monthlyMeeting.venue}. ${
-        nextMeeting
-          ? `Nächstes offenes Treffen: ${nextMeeting.dateLabel}.`
-          : "Austauschen, aufklären und gemeinsam vor Ort aktiv werden."
-      }`,
-      ctaLabel: "Zum nächsten Treffen",
-      ctaHref: `/veranstaltungen/${nextMeeting?.slug ?? monthlyMeeting.slug}/`,
+      description: `${monthlyMeeting.schedule}, ab 19 Uhr im ${monthlyMeeting.venue}. Austauschen, aufklären und gemeinsam vor Ort aktiv werden.`,
+      ctaLabel: "Zum monatlichen Treffen",
+      ctaHref: `/veranstaltungen/${monthlyMeeting.slug}/`,
       secondaryLabel: "Mitmachen",
       secondaryHref: "/ueber-uns/#mitmachen",
       imageSrc: "/images/kassel.webp",
@@ -49,23 +43,20 @@ export default function Home() {
       imagePosition: "50% 50%",
       credit: "Foto: Dguendel · CC BY 4.0",
     },
-    ...(nextMeeting
-      ? [
-          {
-            id: "next-meeting",
-            subtitle: "NÄCHSTES OFFENES TREFFEN",
-            title: nextMeeting.title,
-            description: `${nextMeeting.dateLabel} · ${nextMeeting.timeLabel} · ${nextMeeting.location}. Komm vorbei, lerne die Gruppe kennen und bring deine Themen mit.`,
-            ctaLabel: "Zum Veranstaltungseintrag",
-            ctaHref: `/veranstaltungen/${nextMeeting.slug}/`,
-            secondaryLabel: "Alle Termine",
-            secondaryHref: "/veranstaltungen/",
-            imageSrc: "/images/events/haze-chill-2026-10-09/community.webp",
-            imageAlt: "Community-Treffen in Kassel im Haze & Chill",
-            imagePosition: "50% 40%",
-          },
-        ]
-      : []),
+    {
+      id: "christmas-event-2026",
+      subtitle: "RÜCKBLICK · 04. DEZEMBER 2026",
+      title: "Kasseler Canna-Cup: Christmas Edition",
+      description:
+        "Haze & Chill Café × Living Soil Crew: weihnachtliche Atmosphäre ab 19 Uhr, Live-Rosin-Presse und Bescherung in der Community. Alle Fotos und Videoeindrücke.",
+      ctaLabel: "Zur Event-Unterseite",
+      ctaHref: "/veranstaltungen/christmas-event-living-soil-crew-4-dezember-2026/",
+      secondaryLabel: "Alle Termine",
+      secondaryHref: "/veranstaltungen/",
+      imageSrc: "/images/events/christmas-2026-12-04/community-applaus.webp",
+      imageAlt: "Kasseler Canna-Cup Christmas Edition mit der Living Soil Crew im Haze & Chill Café Kassel",
+      imagePosition: "50% 42%",
+    },
     {
       id: "dhv-support",
       subtitle: "BUNDESVERBAND STÄRKEN",
@@ -87,30 +78,26 @@ export default function Home() {
     <>
       <HeroSlider slides={heroSlides} />
 
-      {nextMeeting?.flyer && (
+      {featuredEvent?.flyer && (
         <section className="dhv-section-wrap">
           <div className="container">
             <div className="dhv-box dhv-box-secondary next-event-inner">
-              <EventFlyer flyer={nextMeeting.flyer} />
+              <EventFlyer flyer={featuredEvent.flyer} />
               <div className="next-event-copy">
-                <p className="eyebrow">NÄCHSTES OFFENES TREFFEN</p>
-                <h2>{nextMeeting.title}</h2>
+                <p className="eyebrow">AKTUELLER RÜCKBLICK · 04. DEZEMBER 2026</p>
+                <h2>{featuredEvent.title}</h2>
                 <p className="next-event-date">
                   <strong>
-                    {nextMeeting.dateLabel} · {nextMeeting.timeLabel}
+                    {featuredEvent.dateLabel} · {featuredEvent.timeLabel}
                   </strong>
-                  <span>{nextMeeting.location}</span>
+                  <span>{featuredEvent.location}</span>
                 </p>
-                <p>{nextMeeting.description}</p>
+                <p>{featuredEvent.description}</p>
                 <div className="next-event-actions">
-                  <ButtonLink href={`/veranstaltungen/${nextMeeting.slug}/`}>
-                    Zum Veranstaltungseintrag
+                  <ButtonLink href={`/veranstaltungen/${featuredEvent.slug}/`}>
+                    Zur Event-Unterseite (Fotos &amp; Videos)
                   </ButtonLink>
-                  {nextMeeting.externalLink && (
-                    <InstagramButton href={nextMeeting.externalLink.url}>
-                      {nextMeeting.externalLink.label}
-                    </InstagramButton>
-                  )}
+                  <InstagramButton>DHV Kassel auf Instagram</InstagramButton>
                 </div>
               </div>
             </div>

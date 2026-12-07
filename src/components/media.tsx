@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight, Play, Camera } from "lucide-react";
 import { dhvMedia, type MediaAsset } from "@/data/content";
+import { MediaGalleryGrid } from "./media-lightbox";
 
 export function DhvLogo({ className = "" }: { className?: string }) {
   return (
@@ -21,45 +22,7 @@ export function MediaGallery({
   items: MediaAsset[];
   title?: string;
 }) {
-  if (!items.length) return null;
-  return (
-    <section className="report-media">
-      <h2>{title}</h2>
-      <div className={`media-gallery ${items.length === 1 ? "single" : ""}`}>
-        {items.map(item => (
-          <figure key={item.src}>
-            <a
-              href={item.src}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${item.alt} in voller Größe öffnen`}
-            >
-              <div
-                className={`gallery-image ${item.src.startsWith("/images/events/") ? "event-gallery-image" : ""}`}
-                style={
-                  item.src.startsWith("/images/events/")
-                    ? { aspectRatio: `${item.width} / ${item.height}` }
-                    : undefined
-                }
-              >
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 600px) 100vw, 700px"
-                  style={{ objectFit: item.fit ?? "cover" }}
-                />
-              </div>
-            </a>
-            <figcaption>
-              {item.caption}
-              <span>{item.credit}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
+  return <MediaGalleryGrid items={items} title={title} />;
 }
 
 export function EventPhotoPlaceholders({ count = 3 }: { count?: number }) {

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 export default function EventsPage() {
   return <><PageIntro eyebrow="BEGEGNEN. AUSTAUSCHEN. MITGESTALTEN." title="Veranstaltungen."><p>Jeden dritten Donnerstag im Monat ab 19 Uhr im Haze & Chill Café: gemeinsam Updates besprechen, Veranstaltungen planen und Aufklärungsarbeit voranbringen.</p></PageIntro><section className="container listing-section">
-    <DemoNote>Das zweite offene DHV-Treffen am 19. November ab 19 Uhr ist angekündigt. Der Canna-Cup vom 6. November ist im Archiv dokumentiert. Zusätzliche Beispielveranstaltungen sind als Demo-Inhalt gekennzeichnet.</DemoNote>
+    <DemoNote>Das Christmas Event mit der Living Soil Crew vom 4. Dezember 2026 sowie der Canna-Cup vom 6. November sind mit Eindrücken im Archiv dokumentiert. Zusätzliche Beispielveranstaltungen sind als Demo-Inhalt gekennzeichnet.</DemoNote>
     <div className="listing-social"><FacebookButton>Aktuelles auf Facebook</FacebookButton><WhatsAppButton /></div><EventList events={events} /><div className="official-dates"><div><h2>Termine des Bundesverbands</h2><p>Weitere bestätigte Veranstaltungen findest du im offiziellen Terminkalender des DHV.</p></div><a href={site.datesUrl} target="_blank" rel="noopener noreferrer" className="button primary">Zum DHV-Terminkalender<ArrowUpRight size={18} /></a></div>
   </section></>;
 }
