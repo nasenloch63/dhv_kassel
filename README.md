@@ -2,11 +2,11 @@
 
 Nicht offizielle, responsive Demowebsite. Eine Ortsgruppe Kassel ist anhand der offiziellen DHV-Liste am 10.10.2026 nicht bestaetigt. Keine Zugangsdaten erforderlich.
 
-## Vercel
+## Deployment / Hosting
 
 Produktionsadresse: https://www.dhvkassel.de
 
-Vercel-Projekt `dhv-kassel-demo` im Team `Naser Solutions`, verbunden mit `nasenloch63/dhv_kassel`. Der Produktionszweig ist `main`. Die oeffentliche Website ist auf Wunsch des Betreibers fuer Suchmaschinen freigegeben. Der Zugang zu Vorschau-Deployments richtet sich nach den Deployment-Protection-Einstellungen des Vercel-Projekts.
+Statischer Next.js-Export in das Verzeichnis `out/` (`pnpm build`), verwaltet im Repository `nasenloch63/dhv_kassel` (Produktionszweig `main`). Die oeffentliche Website ist auf Wunsch des Betreibers fuer Suchmaschinen freigegeben.
 
 ## Lokal starten
 
