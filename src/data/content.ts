@@ -223,6 +223,10 @@ export const posts: Post[] = [
     gallery: christmasEventPhotos.slice(1),
     galleryTitle: "Fotos vom Christmas Event",
     videos: christmasEventVideos,
+    externalLink: {
+      label: "Hier gucken auf Haze & Chill Website",
+      url: "https://www.haze-chill.com/events#christmas-event",
+    },
     socialLinks: [
       { label: "@dhv_kassel", url: site.instagramUrl },
       { label: "@haze_and_chill_cafe", url: "https://www.instagram.com/haze_and_chill_cafe/" },
@@ -420,6 +424,10 @@ export const events: Event[] = [
     ],
     relatedPostSlug: "christmas-event-living-soil-crew-4-dezember-2026",
     relatedPostLabel: "Zum News-Rückblick",
+    externalLink: {
+      label: "Hier gucken auf Haze & Chill Website",
+      url: "https://www.haze-chill.com/events#christmas-event",
+    },
     reportLabel: "Datum (04.12.2026), Beginn (19:00 Uhr), Ort und Beteiligte (Haze & Chill Café × Living Soil Crew) laut bereitgestelltem Veranstaltungsflyer; Fotos und Videos vom Abend aus dem bereitgestellten Medienordner. Keine offizielle Veranstaltung des DHV-Bundesverbands.",
     participationNote: "Vergangener Community-Abend am 4. Dezember 2026 ab 19:00 Uhr im Haze & Chill Café (Flyer-Hinweis: „Anmeldung nicht erforderlich, aber erwünscht“). Fotos und Videos sind direkt auf dieser Seite dokumentiert.",
     description: "Haze & Chill Café × Living Soil Crew präsentierten den Kasseler Canna-Cup als Christmas Edition am 4. Dezember 2026 ab 19 Uhr: weihnachtliche Atmosphäre, Live-Rosin-Presse, Geschenke und starke Stimmung.",

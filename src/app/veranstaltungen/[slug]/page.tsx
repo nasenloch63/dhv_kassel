@@ -283,6 +283,11 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
                         ? "Offener Austausch · kein Vorwissen nötig. Eine Anmeldung oder Gebühr ist im Flyer nicht angegeben."
                         : "Ein Folgetermin und Teilnahmebedingungen werden ergänzt, sobald sie bestätigt sind. Noch keine Anmeldung möglich."}
             </p>
+            {event.externalLink && (
+              <ButtonLink href={event.externalLink.url} external>
+                {event.externalLink.label}
+              </ButtonLink>
+            )}
             {event.announcementUrl && <FacebookButton>Treffen auf Facebook</FacebookButton>}
             <InstagramButton>DHV Kassel auf Instagram</InstagramButton>
             <WhatsAppButton>Aktuelle News im WhatsApp-Kanal</WhatsAppButton>

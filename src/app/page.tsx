@@ -97,6 +97,13 @@ export default function Home() {
                   <ButtonLink href={`/veranstaltungen/${featuredEvent.slug}/`}>
                     Zur Event-Unterseite (Fotos &amp; Videos)
                   </ButtonLink>
+                  <ButtonLink
+                    href="https://www.haze-chill.com/events#christmas-event"
+                    variant="outline"
+                    external
+                  >
+                    Hier gucken auf Haze &amp; Chill Website
+                  </ButtonLink>
                   <InstagramButton>DHV Kassel auf Instagram</InstagramButton>
                 </div>
               </div>
