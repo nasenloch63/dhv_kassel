@@ -26,35 +26,35 @@ const infoPortals = [
 export default function Home() {
   const featured = getPosts().filter(post => post.status !== "demo").slice(0, 3);
   const localEvents = events.filter(event => event.status !== "demo");
-  const featuredEvent = events.find(event => event.id === "event-christmas-living-soil-2026");
+  const featuredEvent = events.find(event => event.id === "event-dhv-dezember-2026");
 
   const heroSlides: HeroSlide[] = [
     {
-      id: "kassel-ortsgruppe",
-      subtitle: "DEUTSCHER HANFVERBAND · KASSEL",
+      id: "dhv-dezember-2026",
+      subtitle: "NÄCHSTES OFFENES TREFFEN · DO, 17. DEZEMBER 2026",
       title: "DHV-Ortsgruppe Kassel",
-      description: `${monthlyMeeting.schedule}, ab 19 Uhr im ${monthlyMeeting.venue}. Austauschen, aufklären und gemeinsam vor Ort aktiv werden.`,
-      ctaLabel: "Zum monatlichen Treffen",
-      ctaHref: `/veranstaltungen/${monthlyMeeting.slug}/`,
-      secondaryLabel: "Mitmachen",
-      secondaryHref: "/ueber-uns/#mitmachen",
+      description: `Jeden 3. Donnerstag im Monat ab 19 Uhr im ${monthlyMeeting.venue} – nächstes Treffen am 17.12.2026. Austauschen, aufklären und gemeinsam aktiv werden.`,
+      ctaLabel: "Zum Treffen am 17.12.",
+      ctaHref: "/veranstaltungen/dhv-treffen-17-dezember-2026/",
+      secondaryLabel: "Alle Termine",
+      secondaryHref: "/veranstaltungen/",
       imageSrc: "/images/kassel.webp",
       imageAlt: "Blick vom Herkules über den Bergpark Wilhelmshöhe auf Kassel",
       imagePosition: "50% 50%",
       credit: "Foto: Dguendel · CC BY 4.0",
     },
     {
-      id: "christmas-event-2026",
-      subtitle: "RÜCKBLICK · 04. DEZEMBER 2026",
-      title: "Kasseler Canna-Cup: Christmas Edition",
+      id: "canna-cup-2027",
+      subtitle: "JEDEN 1. FREITAG IM MONAT · TERMINE 2027",
+      title: "Kasseler Canna-Cup 2027",
       description:
-        "Haze & Chill Café × Living Soil Crew: weihnachtliche Atmosphäre ab 19 Uhr, Live-Rosin-Presse und Bescherung in der Community. Alle Fotos und Videoeindrücke.",
-      ctaLabel: "Zur Event-Unterseite",
-      ctaHref: "/veranstaltungen/christmas-event-living-soil-crew-4-dezember-2026/",
-      secondaryLabel: "Alle Termine",
-      secondaryHref: "/veranstaltungen/",
+        "Haze & Chill Café × Living Soil Crew: Jeden 1. Freitag im Monat ab 20:00 Uhr. Alle 2027-Termine ab dem 08.01.2027 jetzt in der Übersicht.",
+      ctaLabel: "Zu den 2027-Terminen",
+      ctaHref: "/veranstaltungen/kasseler-canna-cup-termine-2027/",
+      secondaryLabel: "Haze & Chill Website",
+      secondaryHref: "https://www.haze-chill.com/events",
       imageSrc: "/images/events/christmas-2026-12-04/community-applaus.webp",
-      imageAlt: "Kasseler Canna-Cup Christmas Edition mit der Living Soil Crew im Haze & Chill Café Kassel",
+      imageAlt: "Kasseler Canna-Cup mit der Living Soil Crew im Haze & Chill Café Kassel",
       imagePosition: "50% 42%",
     },
     {
@@ -84,7 +84,7 @@ export default function Home() {
             <div className="dhv-box dhv-box-secondary next-event-inner">
               <EventFlyer flyer={featuredEvent.flyer} />
               <div className="next-event-copy">
-                <p className="eyebrow">AKTUELLER RÜCKBLICK · 04. DEZEMBER 2026</p>
+                <p className="eyebrow">NÄCHSTES OFFENES TREFFEN · 17. DEZEMBER 2026</p>
                 <h2>{featuredEvent.title}</h2>
                 <p className="next-event-date">
                   <strong>
@@ -95,14 +95,13 @@ export default function Home() {
                 <p>{featuredEvent.description}</p>
                 <div className="next-event-actions">
                   <ButtonLink href={`/veranstaltungen/${featuredEvent.slug}/`}>
-                    Zur Event-Unterseite (Fotos &amp; Videos)
+                    Zum Treffen am 17.12.
                   </ButtonLink>
                   <ButtonLink
-                    href="https://www.haze-chill.com/events#christmas-event"
+                    href="/veranstaltungen/kasseler-canna-cup-termine-2027/"
                     variant="outline"
-                    external
                   >
-                    Hier gucken auf Haze &amp; Chill Website
+                    Canna-Cup Termine 2027
                   </ButtonLink>
                   <InstagramButton>DHV Kassel auf Instagram</InstagramButton>
                 </div>

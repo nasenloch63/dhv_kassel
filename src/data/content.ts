@@ -151,6 +151,20 @@ export const christmasCupFlyer: MediaAsset = {
   credit: "Haze & Chill Café × Living Soil Crew · Flyer für diese Website bereitgestellt",
   width: 682, height: 1024, fit: "cover", displayRatio: "2 / 3",
 };
+export const dhvDezemberFlyer: MediaAsset = {
+  src: "/images/events/dhv-treffen-17-dezember-2026.png",
+  alt: "Veranstaltungsflyer: Kassel braucht dich! Offenes Treffen der DHV-Ortsgruppe Kassel am Donnerstag, 17. Dezember 2026 ab 19:00 Uhr im Haze & Chill Café, Kölnische Straße 12–14, 34117 Kassel.",
+  caption: "Flyer zum offenen DHV-Treffen am 17. Dezember 2026",
+  credit: "DHV-Ortsgruppe Kassel · Jeden 3. Donnerstag im Monat",
+  width: 1120, height: 1400, fit: "contain",
+};
+export const cannaCup2027Flyer: MediaAsset = {
+  src: "/images/events/canna-cup-termine-2027.jpg",
+  alt: "Veranstaltungsflyer: Haze & Chill Café × Living Soil Crew präsentieren Kasseler Canna-Cup – Jeden ersten Freitag im Monat, Termine 2027 ab 20:00 Uhr, Kölnische Straße 12–14, 34117 Kassel.",
+  caption: "Jahresflyer 2027 · Kasseler Canna-Cup (jeden 1. Freitag im Monat ab 20:00 Uhr)",
+  credit: "Haze & Chill Café × Living Soil Crew",
+  width: 768, height: 1024, fit: "cover", displayRatio: "3 / 4",
+};
 export const christmasEventPhotos: MediaAsset[] = [
   {
     src: "/images/events/christmas-2026-12-04/community-applaus.webp",
@@ -386,6 +400,57 @@ export const posts: Post[] = [
 ];
 export const events: Event[] = [
   {
+    id: "event-dhv-dezember-2026", slug: "dhv-treffen-17-dezember-2026",
+    title: "Kassel braucht dich: offenes DHV-Treffen im Dezember", type: "Offenes Ortsgruppentreffen",
+    status: "announced", phase: "upcoming",
+    date: "2026-12-17", startsAt: "2026-12-17T19:00:00+01:00", endsAt: null,
+    dateLabel: "Donnerstag, 17. Dezember 2026", timeLabel: "Ab 19:00 Uhr · Eintritt frei",
+    location: monthlyMeeting.location,
+    flyer: dhvDezemberFlyer,
+    announcementUrl: site.instagramUrl,
+    externalLink: { label: "Location auf Haze & Chill Website", url: "https://www.haze-chill.com/events" },
+    socialLinks: [
+      { label: "@dhv_kassel", url: site.instagramUrl },
+      { label: "@haze_and_chill_cafe", url: "https://www.instagram.com/haze_and_chill_cafe/" },
+      { label: "@deutscher.hanfverband", url: "https://www.instagram.com/deutscher.hanfverband/" },
+    ],
+    reportLabel: "Nächstes offenes Treffen der DHV-Ortsgruppe Kassel am Donnerstag, 17. Dezember 2026 ab 19:00 Uhr (regulärer Turnus: jeden 3. Donnerstag im Monat).",
+    participationNote: "Eintritt frei, kein Vorwissen nötig – offener Austausch mit Gleichgesinnten am 17. Dezember 2026 ab 19:00 Uhr im Haze & Chill Café.",
+    description: "Gemeinsam ins Jahresende: Das nächste offene Treffen der DHV-Ortsgruppe Kassel findet am Donnerstag, 17. Dezember 2026, ab 19:00 Uhr im Haze & Chill Café statt (jeden 3. Donnerstag im Monat).",
+    body: [
+      { heading: "Jahresausklang am 17. Dezember 2026", text: "Am Donnerstag, 17. Dezember 2026, lädt die DHV-Ortsgruppe Kassel ab 19:00 Uhr zum nächsten offenen Treffen ins Haze & Chill Café (Kölnische Straße 12–14, 34117 Kassel) ein. Wie immer gilt: Eintritt frei, kein Vorwissen nötig – alle Interessierten sind herzlich willkommen." },
+      { heading: "Fester Rhythmus: jeden 3. Donnerstag im Monat", text: "Unsere offenen Treffen finden regelmäßig jeden dritten Donnerstag im Monat ab 19:00 Uhr im Haze & Chill Café statt. Gemeinsam sprechen wir über Cannabis-Normalisierung, Jugendschutz statt Kriminalisierung, Aufklärung zu Safer Use sowie geplante Infostände und Aktionen in Kassel und Umgebung." },
+      { heading: "Austauschen, vernetzen, mitmachen", text: "Ob du schon länger dabei bist oder zum ersten Mal vorbeischaust: Komm gerne dazu, bring deine Fragen oder Ideen mit und vernetze dich vor Ort." },
+    ],
+  },
+  {
+    id: "event-canna-cup-2027", slug: "kasseler-canna-cup-termine-2027",
+    title: "Kasseler Canna-Cup 2027: Termine & Living Soil Event", type: "Canna-Cup · Living Soil Event",
+    status: "announced", phase: "upcoming",
+    date: "2027-01-08", startsAt: "2027-01-08T20:00:00+01:00", endsAt: null,
+    dateLabel: "Jeden 1. Freitag im Monat (2027)", timeLabel: "Ab 20:00 Uhr",
+    location: monthlyMeeting.location,
+    flyer: cannaCup2027Flyer,
+    partner: {
+      name: "Living Soil Crew",
+      role: "Präsentiert mit Haze & Chill Café",
+      logo: crewMedia[0],
+    },
+    externalLink: { label: "Alle Infos auf Haze & Chill Website", url: "https://www.haze-chill.com/events" },
+    socialLinks: [
+      { label: "@haze_and_chill_cafe", url: "https://www.instagram.com/haze_and_chill_cafe/" },
+      { label: "@dhv_kassel", url: site.instagramUrl },
+    ],
+    reportLabel: "Alle 2027-Termine für den Kasseler Canna-Cup (Haze & Chill Café × Living Soil Crew) laut offiziellem Jahresflyer: jeden 1. Freitag im Monat ab 20:00 Uhr.",
+    participationNote: "Regulär jeden 1. Freitag im Monat ab 20:00 Uhr im Haze & Chill Café (Ausnahme im Januar: 08.01.2027; Juni entfällt wegen der Mary Jane Berlin).",
+    description: "Haze & Chill Café × Living Soil Crew präsentieren den Kasseler Canna-Cup 2027: Jeden 1. Freitag im Monat ab 20:00 Uhr – spannende Challenges, starkes Netzwerk und attraktive Preise.",
+    body: [
+      { heading: "Jeden ersten Freitag im Monat (ab 20:00 Uhr)", text: "Auch 2027 geht die Community-Challenge im Haze & Chill Café in die nächste Runde: Gemeinsam mit der Living Soil Crew findet das Living Soil Event bzw. der Kasseler Canna-Cup jeden ersten Freitag im Monat ab 20:00 Uhr in der Kölnischen Straße 12–14 in Kassel statt." },
+      { heading: "Alle Termine 2027 im Überblick", text: "Jan: 08.01.2027 (Ausnahme – eine Woche später) · Feb: 05.02.2027 · Mär: 05.03.2027 · Apr: 02.04.2027 · Mai: 07.05.2027 · Jun: 04.06.2027 entfällt (Mary Jane Berlin) · Jul: 02.07.2027 · Aug: 06.08.2027 · Sep: 03.09.2027 · Okt: 01.10.2027 · Nov: 05.11.2027 · Dez: 03.12.2027." },
+      { heading: "Das erwartet euch", text: "Spannende Challenges, starkes Netzwerk, attraktive Preise und die Frage, ob die Krone nach Kassel geht. Mehr Details und Rückblicke auf frühere Runden findest du direkt auf haze-chill.com." },
+    ],
+  },
+  {
     id: "event-christmas-living-soil-2026", slug: "christmas-event-living-soil-crew-4-dezember-2026",
     title: "Kasseler Canna-Cup: Christmas Edition mit der Living Soil Crew", type: "Canna-Cup · Christmas Edition",
     status: "reported", phase: "past",
@@ -487,6 +552,7 @@ export const events: Event[] = [
     status: "announced", phase: "upcoming", startsAt: null, endsAt: null,
     dateLabel: monthlyMeeting.schedule, timeLabel: monthlyMeeting.timeLabel,
     location: monthlyMeeting.location, recurrence: monthlyMeeting.recurrence,
+    flyer: dhvDezemberFlyer,
     announcementUrl: site.facebookUrl,
     relatedPostSlug: "erstes-offenes-treffen-15-oktober-2026",
     reportLabel: "Der monatliche Rhythmus, Beginn und Treffpunkt wurden für diese Website am 16. Oktober 2026 mitgeteilt: jeden dritten Donnerstag im Monat ab 19 Uhr im Haze & Chill Café.",
